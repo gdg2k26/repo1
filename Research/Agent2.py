@@ -10,11 +10,11 @@ from langchain_tavily import TavilySearch
 load_dotenv()
 
 model= init_chat_model(
-    model="google_genai:gemini-2.5-flash",
-    temperature=0.2,
-    top_p=0.8,
-    top_k=40,
-    max_output_tokens=1200
+    model= "", #mention the model you want to use,
+    temperature= None, #temperature 
+    top_p=None, # top p value
+    top_k=None, # top k value
+    max_output_tokens=None # max tokens to be used
 )
 
 search_engine = TavilySearch(max_results=5)
@@ -44,36 +44,22 @@ def summarise_text(text: str) -> str:
 
     print("Summarising information...")
     response = model.invoke(
-        f"Summarise the following information into 5 clear bullet points:\n\n{text}"
+        f"" #write a prompt that instructs the model to summarise the text into simple, readable points
     )
     return response.text
 
 agent =  create_agent(
     model=model,
-    tools=[search_web, scrape_website, summarise_text],
-    system_prompt = """
-You are a helpful research assistant.
-
-You can search the web, read websites, and summarise information.
-
-Rules:
-1. Use search_web to find relevant information.
-2. Use scrape_website to read webpages when needed.
-3. Use summarise_text to summarise the collected information.
-4. Combine your findings into a clear, useful response.
-5. Include source URLs whenever possible.
-"""
+    tools=[], #write the tools that the agent can use
+    system_prompt = ""#write the system prompt that sets the context for the agent
 )
 
 conversation = [
     SystemMessage(
-        "You are a helpful research assistant. "
-        "Help users with web searches, website reading, and summarising information. "
-        "Use your tools whenever necessary."
+        # Write a initial system message that sets the context for the conversation
     ),
     HumanMessage(
-        "I need to research the impact of climate change on polar bear populations. "
-        "Please search for recent studies, read relevant articles, and summarise the findings using the the tools given to you and make sure you use all the tools."
+        # Write a initial human message that sets the context for the conversation
     )
 ]
 

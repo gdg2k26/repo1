@@ -3,9 +3,7 @@ import requests
 
 @tool("Get_weather",description="The tool used to get the current weather condition in a given place")
 def get_weather(city: str):
-    print("Get weather called \n")
-    response = requests.get(f"http://wttr.in/{city}?format=j1")
-    return response.json()
+    return
 
 
 @tool("Packing_advisor", description="Suggests what a person should pack based on the weather and the number of days they are travelling.")
